@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#1e1e2f;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.calc{
+    background:#2c2c44;
+    padding:20px;
+    border-radius:12px;
+    width:260px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.title{
+    text-align:center;
+    font-size:20px;
+    color:white;
+    margin-bottom:10px;
+}
+
+#result{
+    width:100%;
+    height:40px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:6px;
+    padding:10px;
+    font-size:18px;
+    text-align:right;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.btn{
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    background:#4e4e73;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.btn:hover{
+    background:#6666a3;
+}
+
+.op{
+    background:#ff9f43;
+}
+
+.op:hover{
+    background:#ff7f00;
+}
+
+.clear{
+    width:100%;
+    margin-top:12px;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    background:#ff4d4d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.clear:hover{
+    background:#e60000;
+}
+</style>
+
+<body>
+    
+
+    <div class="calc">
+        <div class="title">Calculator</div>
+
+        <div class="grid">
+            <input id="result" type="text" placeholder="Result" readonly>
+
+            <button class="btn" onclick="setScreenValue(1)">1</button>
+            <button class="btn" onclick="setScreenValue(2)">2</button>
+            <button class="btn" onclick="setScreenValue(3)">3</button>
+            <button class="btn op" onclick="setScreenValue('-')">-</button>
+
+            <button class="btn" onclick="setScreenValue(4)">4</button>
+            <button class="btn" onclick="setScreenValue(5)">5</button>
+            <button class="btn" onclick="setScreenValue(6)">6</button>
+            <button class="btn op" onclick="setScreenValue('*')">*</button>
+
+            <button class="btn" onclick="setScreenValue(7)">7</button>
+            <button class="btn" onclick="setScreenValue(8)">8</button>
+            <button class="btn" onclick="setScreenValue(9)">9</button>
+            <button class="btn op" onclick="setScreenValue('/')">/</button>
+
+            <button class="btn" onclick="setScreenValue(0)">0</button>
+            <button class="btn" onclick="setScreenValue('%')">%</button>
+            <button class="btn op" onclick="setScreenValue('+')">+</button>
+            <button class="btn op" onclick="calculateResult()">=</button>
+        </div>
+
+        <button class="clear" onclick="clearScreen()">Clear</button>
+    </div>
+
+    <script>
+
+        function clearScreen() {
+            document.getElementById("result").value = "";
+        }
+
+        function setScreenValue(value) {
+            const r = document.getElementById("result");
+            r.value += value;
+        }
+
+        function calculateResult() {
+            const resultElement = document.getElementById("result");
+            const expression = resultElement.value.trim();
+
+            if (expression === "") {
+                resultElement.value = "Enter expression";
+                return;
+            }
+
+            try {
+                resultElement.value = eval(expression);
+            } catch (error) {
+                resultElement.value = "Invalid expression";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
